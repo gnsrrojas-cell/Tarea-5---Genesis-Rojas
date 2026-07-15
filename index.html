@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarea 5: JavaScript - Genesis Rojas</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="contenedor">
+    <header>
+      <h2>Sintaxis de JavaScript</h2>
+      <p style="color: #666; margin: 5px 0 0 0;">ISW-512 Diseño de Aplicaciones Web | UTN</p>
+    </header>
+
+    <!-- Control de flujo y manejo de errores -->
+    <section>
+      <h4>1. Control de flujo y manejo de errores</h4>
+      <p><strong>if...else & switch:</strong> Revisa la consola (F12) para ver los resultados automáticos.</p>
+      <button class="btn" onclick="probarErrores()">Probar Try/Catch (Error)</button>
+      <div id="resultado-error" class="resultado error">Esperando prueba...</div>
+    </section>
+
+    <hr>
+
+    <!-- Bucles e iteración -->
+    <section>
+      <h4>2. Bucles e iteración</h4>
+      <button class="btn" onclick="ejecutarBucles()">Ejecutar Bucles (for, while, do...while)</button>
+      <div id="resultado-bucles" class="resultado">Esperando ejecución...</div>
+    </section>
+
+    <hr>
+
+    <!-- Funciones, Expresiones y Operadores -->
+    <section>
+      <h4>3. Funciones, Expresiones y Operadores</h4>
+      <p>Operadores aritméticos, lógicos y asignación combinados en una función:</p>
+      <button class="btn" onclick="alert('Resultado de la función: ' + calcular(5, 3))">Calcular (5 + 3) * 2</button>
+    </section>
+
+    <hr>
+
+    <!-- Números, Fechas y Formateo de texto -->
+    <section>
+      <h4>4. Números, Fechas y Formateo de texto</h4>
+      <button class="btn" onclick="mostrarDatos()">Mostrar Math, Date y Strings</button>
+      <div id="resultado-datos" class="resultado">Esperando datos...</div>
+    </section>
+
+    <hr>
+
+    <!-- Colecciones indexadas (Arreglos) -->
+    <section>
+      <h4>5. Colecciones indexadas</h4>
+      <button class="btn" onclick="probarArreglos()">Probar Arreglos e Int32Array</button>
+      <div id="resultado-arreglos" class="resultado">Esperando arreglos...</div>
+    </section>
+
+    <hr>
+
+    <!-- DOM (Búsqueda de elementos) -->
+    <section id="seccion-dom">
+      <h4>6. DOM (Encontrar elementos HTML)</h4>
+      <p class="clase-ejemplo" style="background: #fff3e0; padding: 5px;">Párrafo con clase de ejemplo.</p>
+      <button class="btn" onclick="probarDOM()">Ejecutar consultas del DOM</button>
+      <div id="resultado-dom" class="resultado exito">Esperando lectura del DOM...</div>
+    </section>
+  </div>
+
+  <!-- JAVASCRIPT SOLICITADO -->
+  <script>
+    // --- 1. Control de flujo y manejo de errores ---
+    let edad = 20;
+    if (edad >= 18) { console.log("If/Else: Es mayor de edad"); }
+    else { console.log("If/Else: Es menor de edad"); }
+
+    let dia = "Lunes";
+    switch (dia) {
+      case "Lunes": console.log("Switch: Inicio de semana"); break;
+      default: console.log("Switch: Otro día");
+    }
+
+    function probarErrores() {
+      try {
+        let x = y; // y no existe, provocará un error
+      } catch (error) {
+        document.getElementById("resultado-error").innerText = "Error capturado (" + error.name + "): " + error.message;
+      }
+    }
+
+    // --- 2. Bucles e iteración ---
+    function ejecutarBucles() {
+      let res = "";
+      res += "For (0-2): ";
+      for (let i = 0; i < 3; i++) { res += i + " "; }
+
+      res += " | While (0-2): ";
+      let w = 0; while (w < 3) { res += w + " "; w++; }
+
+      res += " | Do...While (0-2): ";
+      let d = 0; do { res += d + " "; d++; } while (d < 3);
+
+      document.getElementById("resultado-bucles").innerText = res;
+    }
+
+    // --- 3. Funciones, Expresiones y Operadores ---
+    function calcular(a, b) {
+      let resultado = a + b;
+      resultado *= 2;
+      let esMayor = (resultado > 10) && true;
+      return resultado + " (¿Es mayor que 10?: " + esMayor + ")";
+    }
+
+    // --- 4. Números, Fechas y Formateo de texto ---
+    function mostrarDatos() {
+      let num = 123.456;
+      let redondeo = Math.round(num);
+      let fecha = new Date().toLocaleDateString();
+      let texto = "  Hola Mundo  ";
+      let limpio = texto.trim().toUpperCase();
+
+      document.getElementById("resultado-datos").innerHTML =
+        "Number (fixed): " + num.toFixed(2) + " | " +
+        "Math.round: " + redondeo + " | " +
+        "Date: " + fecha + " | " +
+        "String: " + limpio;
+    }
+
+    // --- 5. Colecciones indexadas ---
+    function probarArreglos() {
+      let frutas = ["Manzana", "Pera"];
+      let arregloTipado = new Int32Array([10, 20, 30]);
+
+      document.getElementById("resultado-arreglos").innerHTML =
+        "Arreglo ordinario: " + frutas.join(", ") + " | Arreglo Tipado (Posición 1): " + arregloTipado[1];
+    }
+
+    // --- 6. DOM (Búsqueda) ---
+    function probarDOM() {
+      let porId = document.getElementById("resultado-dom");
+      let porEtiqueta = document.getElementsByTagName("p")[0];
+      let porClase = document.getElementsByClassName("clase-ejemplo")[0];
+      let porSelector = document.querySelector("#seccion-dom h4");
+      let coleccion = document.images;
+
+      porId.innerHTML =
+        "1. Por ID: Encontrado<br>" +
+        "2. Por Etiqueta: " + porEtiqueta.innerText.substring(0, 15) + "...<br>" +
+        "3. Por Clase: " + porClase.innerText + "<br>" +
+        "4. Por Selector CSS: " + porSelector.innerText + "<br>" +
+        "5. Por Colección (Imágenes en página): " + coleccion.length;
+    }
+  </script>
+</body>
+
+</html>
